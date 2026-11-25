@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>打击乐社团招新</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #edf2f7;
+            color: #2d3748;
+            line-height: 1.8;
+        }
+        /* 左上角原生音频播放器盒子 */
+        .audio-box {
+            position: fixed;
+            top:18px;
+            left:18px;
+            background:#ffffff;
+            padding:6px 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            z-index:999;
+        }
+        .audio-box audio {
+            width:280px;
+            height:40px;
+            outline: none;
+        }
+        /*顶部横幅*/
+        .header-banner{
+            background: linear-gradient(135deg,#2b6cb0,#3182ce);
+            color:white;
+            text-align:center;
+            padding:60px 20px;
+        }
+        .header-banner h1#top{
+            font-size:36px;
+            margin-bottom:10px;
+        }
+        .header-banner p{
+            font-size:17px;
+            opacity:0.9;
+            text-indent:0;
+        }
+        /*导航栏 粘性置顶*/
+        nav{
+            background:#ffffff;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+            text-align:center;
+            padding:16px 0;
+            position:sticky;
+            top:0;
+            z-index:998;
+        }
+        nav a{
+            display:inline-block;
+            color:#2d3748;
+            text-decoration:none;
+            margin:0 14px;
+            padding:7px 16px;
+            border-radius:24px;
+            font-size:15px;
+        }
+        nav a:hover{
+            background-color:#3182ce;
+            color:white;
+        }
+        .container{
+            max-width:1100px;
+            margin:40px auto;
+            padding:0 24px;
+        }
+        section{
+            background:#ffffff;
+            padding:32px;
+            border-radius:16px;
+            box-shadow:0 3px 16px rgba(0,0,0,0.07);
+            margin-bottom:32px;
+        }
+        section:hover{
+            transform: translateY(-4px);
+        }
+        h2{
+            color:#2b6cb0;
+            font-size:24px;
+            margin-bottom:18px;
+            padding-bottom:10px;
+            border-bottom:solid 2px #bee3f8;
+        }
+        p{
+            margin-bottom:14px;
+            text-indent:2em;
+            font-size:15.5px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:14px;
+        }
+        table th,table td{
+            border:1px solid #cbd5e0;
+            padding:13px;
+            text-align:center;
+        }
+        table th{
+            background-color:#2b6cb0;
+            color:white;
+        }
+        .back-top-text{
+            display:inline-block;
+            margin-top:14px;
+            color:#2b6cb0;
+            text-decoration:none;
+        }
+        .back-top-text:hover{
+            text-decoration:underline;
+        }
+        /*右下角悬浮返回顶部*/
+        .float-backtop{
+            position:fixed;
+            bottom:24px;
+            right:24px;
+            width:46px;
+            height:46px;
+            background-color:#2b6cb0;
+            color:white;
+            text-align:center;
+            line-height:46px;
+            border-radius:50%;
+            text-decoration:none;
+            box-shadow:0 3px 10px rgba(0,0,0,0.15);
+            z-index:999;
+        }
+        .float-backtop:hover{
+            background-color:#2c5282;
+        }
+        .pic-box img{
+            width:620px;
+            max-width:100%;
+            border-radius:12px;
+            box-shadow:0 4px 14px rgba(0,0,0,0.1);
+            margin:12px 0;
+        }
+        embed{
+            width:620px;
+            max-width:100%;
+            height:350px;
+            border-radius:12px;
+            box-shadow:0 4px 14px rgba(0,0,0,0.1);
+            margin:12px 0;
+        }
+        form table{
+            width:100%;
+        }
+        form td{
+            text-align:left;
+            padding:11px;
+        }
+        input,select,textarea{
+            padding:8px 10px;
+            border:1px solid #cbd5e0;
+            border-radius:6px;
+            font-size:15px;
+        }
+        textarea{
+            width:100%;
+            max-width:480px;
+        }
+        input[type="submit"],input[type="reset"]{
+            background-color:#2b6cb0;
+            color:white;
+            border:none;
+            padding:8px 18px;
+            cursor:pointer;
+            margin-right:12px;
+        }
+        input[type="submit"]:hover,input[type="reset"]:hover{
+            background-color:#2c5282;
+        }
+    </style>
+</head>
+<body>
+    <!-- 原生音频播放器（就是截图样式，带进度条、音量） -->
+    <div class="audio-box">
+        <audio id="myaudio" src="bgmusic.mp3" controls>
+    </div>
+
+    <div class="header-banner">
+        <h1 id="top">打击乐社团招新</h1>
+        <p>感受节奏力量 · 奏响青春鼓点，欢迎你的加入</p>
+    </div>
+
+    <nav>
+        <a href="#intro">社团简介</a>
+        <a href="#active">活动安排</a>
+        <a href="#show">风采展示</a>
+        <a href="#story">社员故事</a>
+        <a href="#form">在线报名</a>
+    </nav>
+
+    <div class="container">
+        <section id="intro">
+            <h2>社团简介</h2>
+            <p>打击乐社是我校专注于各类打击乐器学习、排练与舞台表演的器乐社团。社团涵盖架子鼓、小军鼓、定音鼓、卡洪鼓、三角铁、沙锤等多种打击乐器。无论你之前有没有接触过打击乐器，只要你热爱节奏、喜欢充满力量感的音乐，都欢迎加入打击乐社。节奏是音乐的骨架，打击乐负责把控整首乐曲的律动。很多同学以为打击乐就是敲架子鼓，其实打击乐家族拥有非常丰富的乐器种类。社团面向全校本科生与研究生开放，没有乐器基础也完全可以报名。社团每学期开设零基础公开课，从认识节拍、基础节奏型开始教学，手把手教新手练习。对于已经有演奏功底的社员，我们提供乐队合奏、节目编排、校园晚会演出机会。社团日常活动分为基础教学、分组排练、音乐沙龙、舞台实践四大板块。我们会组织社员一起欣赏优秀打击乐作品，进行节奏小游戏，开展室内排练，也会参与学校迎新晚会、毕业晚会、百团展演等各类舞台。社团内部配备部分公用打击乐器，暂时没有自己乐器的同学，也可以来到社团活动室练习。打击乐社不仅仅是学习敲击乐器的地方，更是一群热爱节奏的年轻人相聚交流的集体。在这里你可以释放活力，感受节拍带来的快乐，可以结识志同道合的伙伴，可以站上校园舞台展现自我。不必担心自己零基础，只要怀揣对节奏音乐的热爱，打击乐社期待你的到来。在忙碌的学业之余，你可以借由鼓声释放压力，在一次次的练习中感受音乐独有的魅力。我们不追求每个人都成为专业演奏者，只希望每一位社员都能够享受节奏，享受相聚在一起的时光。在这里没有高低之分，只有对音乐同样热爱的我们，期待每一位怀揣热忱的同学奔赴这场节奏的盛会。</p>
+            <a class="back-top-text" href="#top">🔝 返回顶部</a>
+        </section>
+
+        <section id="active">
+            <h2>活动安排</h2>
+            <table>
+                <tr>
+                    <th colspan="4">打击乐社 2026 年春季学期活动安排表</th>
+                </tr>
+                <tr>
+                    <th>活动名称</th>
+                    <th>时间</th>
+                    <th>教室地点</th>
+                    <th>参与对象</th>
+                </tr>
+                <tr>
+                    <td>新成员见面会</td>
+                    <td>3月4日 晚19:00</td>
+                    <td rowspan="2">大学生活动中心203教室</td>
+                    <td>全体新社员</td>
+                </tr>
+                <tr>
+                    <td>打击乐基础教学公开课</td>
+                    <td>3月11日 晚19:00</td>
+                    <td>零基础同学</td>
+                </tr>
+                <tr>
+                    <td>节奏音乐沙龙</td>
+                    <td>4月2日 下午14:00</td>
+                    <td>学校中心草坪</td>
+                    <td>全体社员</td>
+                </tr>
+                <tr>
+                    <td>学期打击乐汇报演出</td>
+                    <td>6月10日 晚18:30</td>
+                    <td>大礼堂小剧场</td>
+                    <td>全体社员+观众</td>
+                </tr>
+            </table>
+            <a class="back-top-text" href="#top">🔝 返回顶部</a>
+        </section>
+
+        <section id="show">
+            <h2>风采展示</h2>
+            <div class="pic-box">
+                <a href="club_intro.html">
+                    <img src="dajiyue.jpg" alt="打击乐风采">
+                </a>
+            </div>
+            <!-- 视频embed标签，满足作业要求插入视频 -->
+            <embed src="dajiyue.mp4">
+            <br>
+            <a class="back-top-text" href="#top">🔝 返回顶部</a>
+        </section>
+
+        <section id="story">
+            <h2>社员故事</h2>
+            <p>我是大二的一名社员，刚进入大学的时候，我完全没有任何打击乐相关基础。高中的时候就很喜欢听摇滚音乐，很羡慕架子鼓富有力量的节奏，但是一直没有机会学习。百团大战的时候路过打击乐社摊位，激昂的鼓点瞬间吸引了我，我抱着试一试的心态报名入社。刚进社团的时候，我连最基础的四分音符、八分音符都分不清，手持鼓棒的姿势也全部错误。一开始练习手腕会酸痛，节奏总是不稳，经常跟不上排练，我一度怀疑自己是不是不适合打击乐。社团的学长学姐十分耐心，公开课会纠正每个人的姿势，课后小组练习的时候，会放慢节拍带着我们一遍一遍练习基础节奏。坚持练习两个多月之后，我终于可以完整演奏简单的节奏段落。后来我报名参加草坪音乐沙龙，第一次当众敲击打击乐器，虽然内心十分紧张，但是台下伙伴的掌声给了我莫大鼓励。在社团，我认识了很多同样热爱节奏的朋友，课余相约活动室练鼓，互相分享练习技巧，一起讨论喜欢的乐曲。社团并不要求大家拥有很高天赋，很多社员和我一样从零起步，一点点练习慢慢进步。如果你向往激昂热烈的节奏，不要因为没有基础而胆怯，来到打击乐社，你也可以体验敲击节拍带来的快乐。</p>
+            <a class="back-top-text" href="#top">🔝 返回顶部</a>
+        </section>
+
+        <section id="form">
+            <h2>在线报名</h2>
+            <form>
+                <table>
+                    <tr>
+                        <td>①姓名</td>
+                        <td><input type="text" name="username"></td>
+                    </tr>
+                    <tr>
+                        <td>②性别</td>
+                        <td>
+                            <input type="radio" name="gender" value="male">男
+                            <input type="radio" name="gender" value="female">女
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>③出生日期</td>
+                        <td>
+                           年:<input type="text" name="year" size="4">
+                           月:<input type="text" name="mon" size="2">
+                           日:<input type="text" name="day" size="2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>④手机、邮箱</td>
+                        <td>
+手机：<input type="text" name="tel"><br>
+邮箱：<input type="text" name="email">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>⑤是否有打击乐乐器基础</td>
+                        <td>
+                            <input type="radio" name="base" value="yes">有
+                            <input type="radio" name="base" value="no">无
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>⑥兴趣方向（多选）</td>
+                        <td>
+                            <input type="checkbox" name="hobby" value="drum">架子鼓演奏
+                            <input type="checkbox" name="hobby" value="percussion">管弦打击乐
+                            <input type="checkbox" name="hobby" value="cajon">卡洪鼓等民俗打击乐
+                            <input type="checkbox" name="stage">舞台合奏演出
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>⑦年级</td>
+                        <td>
+                            <select name="grade">
+                                <option>大一</option>
+                                <option>大二</option>
+                                <option>大三</option>
+                                <option>大四</option>
+                                <option>研究生</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>⑧自我介绍</td>
+                        <td>
+<textarea name="intro" rows="6" cols="40" placeholder="请简单介绍自己、以及加入打击乐社的理由……"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>⑨是否服从活动安排</td>
+                        <td>
+                            <input type="radio" name="arrange" value="yes">是
+                            <input type="radio" name="arrange" value="no">否
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>⑩提交重置</td>
+                        <td>
+                            <input type="submit" value="提交报名">
+                            <input type="reset" value="重置表单">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+            <a class="back-top-text" href="#top">🔝 返回顶部</a>
+        </section>
+    </div>
+    <a class="float-backtop" href="#top">↑</a>
+</body>
+</html>
