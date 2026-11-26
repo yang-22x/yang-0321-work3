@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>静夜灯下分享会</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dff7ec 0%, #f2fff9 55%, #e3f5f1 100%);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.page {
+    display: block;
+    background-color: #E8FFF4;
+    box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+    text-align: left;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px;
+    box-sizing: border-box;
+}
+
+/*1 后代选择器 */
+div table a {
+    color:#333;
+}
+
+/*2 链接四个伪类 */
+a:link, a:visited, a:hover, a:active {
+    text-decoration:none;
+}
+
+/*3 并集选择器 h1‑h6 */
+h1, h2, h3, h4, h5, h6 {
+    font-family:"Microsoft Yahei";
+}
+
+/*4 ID选择器 p#intro */
+p#intro {
+    font-weight:bold;
+    font-size:18px;
+    color:#c0392b;
+}
+
+/*5 类选择器 a.red a.blue，按钮样式 */
+a.red {
+    color: white;
+    background-color: #e74c3c;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 6px;
+}
+
+a.blue {
+    color: white;
+    background-color: #3478db;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 6px;
+}
+
+a.red:hover {
+    background-color: #c0392b;
+}
+
+a.blue:hover {
+    background-color: #265cad;
+}
+
+/*6 伪元素 */
+p::first-letter {
+    font-size:22px;
+}
+
+div::first-line {
+    background-color:#f8f8f8;
+}
+
+/* 排版美化 */
+p {
+    line-height: 1.7;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin:15px 0;
+}
+
+th,td {
+    border:1px solid #b9dccf;
+    padding:12px;
+    text-align:center;
+}
+
+th {
+    background-color: #cdf2e5;
+}
+
+.notice {
+    margin-top:20px;
+    padding:15px;
+    background-color: #ffffff80;
+    border-left:4px solid #38b992;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+h1 {
+    color:#225747;
+    text-align:center;
+}
+
+h2,h3 {
+    color:#2c705b;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!--①顶部标题区 -->
+<div>
+    <h1>静夜灯下分享会 · Night Lamp Sharing</h1>
+</div>
+
+<!--②活动介绍区 -->
+<div>
+    <h2 id="intro">活动介绍</h2>
+    <p>静夜灯下分享会，适合喜欢安静阅读、愿意分享内心感悟的同学。夜晚灯光之下，大家围坐在一起，聊聊读过的文字，诉说自己的所思所想。</p>
+    <p>每周晚间开展线下分享，不用紧张发言，愿意表达就可以参与，享受夜晚慢节奏的交流时光。</p>
+    <p id="intro">重要提示：参加活动请自带水杯，活动现场禁止大声喧哗。</p>
+</div>
+
+<!--③报名表格区：含分享主题列，共4行 -->
+<div>
+    <h3>活动报名信息</h3>
+    <table>
+        <tr>
+            <th>姓名</th>
+            <th>年级</th>
+            <th>分享主题</th>
+        </tr>
+        <tr>
+            <td>张佳宁</td>
+            <td>大一</td>
+            <td>散文里的人间烟火</td>
+        </tr>
+        <tr>
+            <td>李明泽</td>
+            <td>大二</td>
+            <td>短篇小说感悟</td>
+        </tr>
+        <tr>
+            <td>陈雨桐</td>
+            <td>大三</td>
+            <td>诗歌与生活</td>
+        </tr>
+    </table>
+</div>
+
+<!--④页面链接区：两个链接都跳转到上次作业 job3.html -->
+<div>
+    <div>
+        <a class="red" href="job3.html">查看往期活动照片</a>
+        <a class="blue" href="job3.html">在线咨询活动详情</a>
+    </div>
+</div>
+
+<!--⑤底部公告区 -->
+<div class="notice">
+公告1：本次活动每周周五19点开展<br>
+公告2：报名截止为本周四晚22点<br>
+公告3：活动地点：教学楼203活动室<br>
+</div>
+
+</div>
+</body>
+</html>
